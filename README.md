@@ -2,7 +2,7 @@
 
 Split a PDF in your browser and name every part. Files never leave your device. Static site, no tracking.
 
-![Preview](docs/preview.png)
+![Preview](screenshots/preview.png)
 
 ## Use
 
