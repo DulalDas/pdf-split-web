@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split PDF into named parts: free, private, in your browser</title>
+<meta name="description" content="Split a PDF into N-page chunks and name every file from a list or CSV. Everything runs in your browser. Nothing is uploaded.">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="assets/glass.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c5cff'/%3E%3Cpath d='M20 14h18l8 8v28H20z' fill='%23fff'/%3E%3C/svg%3E">
+</head><body><div class="blob"></div>
+<div class="wrap">
+<header class="hero"><span class="badge">Free &middot; No upload &middot; No tracking</span>
+<h1>Split PDF, name every part</h1>
+<p class="sub">Cut a big PDF into equal chunks and name each file from your own list or a CSV. Download everything as one ZIP.</p></header>
+
+<section class="glass" id="step1"><h2>1. Choose your PDF</h2>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a PDF file"><b>Drop a PDF here or click to choose</b><small>The file never leaves your device.</small></div>
+<input type="file" id="file" accept="application/pdf,.pdf" hidden>
+<div id="info" class="msg" hidden></div></section>
+
+<section class="glass" id="step2" hidden><h2>2. How to split</h2>
+<div class="row"><div><label for="size">Pages per part</label><input type="number" id="size" min="1" value="1"></div>
+<div><label for="prefix">File name prefix (used when the list runs out)</label><input type="text" id="prefix" value="part"></div></div>
+<label for="names">File names, one per line (optional). Or load a CSV: the first column is used.</label>
+<textarea id="names" placeholder="Invoice-Alice&#10;Invoice-Bob&#10;Invoice-Carol"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn alt" id="csvbtn" type="button">Load names from CSV</button><input type="file" id="csv" accept=".csv,text/csv,text/plain" hidden>
+<div id="plan" class="msg" style="margin:0"></div></div>
+<div class="pills" id="presets" aria-label="Quick sizes"></div>
+<p style="margin:18px 0 0"><button class="btn" id="go" type="button">Split and download ZIP</button></p>
+<div id="status" class="msg" hidden></div></section>
+
+<section class="glass" id="preview" hidden><h2>Preview of file names</h2><table><thead><tr><th>#</th><th>File</th><th>Pages</th></tr></thead><tbody id="rows"></tbody></table></section>
+
+<p class="privacy"><span class="dot"></span> Runs 100% in your browser. Nothing is uploaded or tracked.</p>
+</div>
+<footer class="credit">Created by <a href="https://www.facebook.com/share/1CJkZsQtna/" target="_blank" rel="noopener">Dulal Das</a> &middot; Free forever &middot; Libraries: pdf-lib (MIT), JSZip (MIT)</footer>
+<script src="assets/pdf-lib.min.js"></script><script src="assets/jszip.min.js"></script><script src="assets/app.js"></script>
+</body></html>
